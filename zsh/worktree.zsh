@@ -1,5 +1,13 @@
+#!/usr/bin/env zsh
 # Worktree helpers
+
+# Git Worktree Add
+# Adds a new git worktree for the given branch name, using the current directory name as the base repo name.
+#
+# Usage: gwa feature-branch
+# Creates ../<repo>--<branch> and checks it out.
 gwa() {
+    # See above for function description
   if [[ -z $1 ]]; then
     echo "Usage: gwa <branch-name>"
     return 1
@@ -13,6 +21,11 @@ gwa() {
   cd "$worktree_path"
 }
 
+# Git Worktree Switch
+# Fuzzy-select and switch to an existing git worktree directory using fzf.
+#
+# Usage: gws
+# Prompts for a worktree directory and cd's into it.
 gws() {
   git rev-parse --show-toplevel >/dev/null 2>&1 || return
 
@@ -23,6 +36,11 @@ gws() {
   cd "$dir"
 }
 
+# Git Worktree Delete
+# Deletes the current git worktree and navigates back to the base repo directory.
+#
+# Usage: gwd
+# Prompts for confirmation, then removes the worktree and returns to the main repo.
 gwd() {
   local current_path="$(pwd)"
   local dir_name="$(basename "$current_path")"
